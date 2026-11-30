@@ -1,0 +1,38 @@
+.primary-button {
+    -fx-background-color: #d32f2f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+.primary-button:hover {
+    -fx-background-color: #b71c1c;
+}
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #d32f2f;
+    -fx-border-radius: 8;
+    -fx-text-fill: #d32f2f;
+}
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #bbbbbb;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+.title {
+    -fx-font-size: 22;
+    -fx-font-weight: bold;
+}
+
+.login-createAccount{
+    -fx-background-image: url("img/1004.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.input{
+    -fx-width: 50px;
+}
