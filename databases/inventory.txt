@@ -1,3 +1,9 @@
 Pepperoni, 10
 Anchovies, 3
 Extra Cheese, 7
+Small Pizza, 3
+Marshmallow, 50
+Garlic Knots, 13
+1L Coca Cola, 5
+Thin Crust, 7
+Alfredo Sauce, 2
