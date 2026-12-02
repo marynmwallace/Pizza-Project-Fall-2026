@@ -1,0 +1,2 @@
+000001, Jack Doe, password, jackdoe@gmail.com, false
+999999, Alex Buck, adminPassword, alexbuck@gmail.com, true
