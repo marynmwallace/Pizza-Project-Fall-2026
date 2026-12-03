@@ -78,7 +78,7 @@ public class ItemDetailController {
             label.append(", ").append(crust).append(", ").append(sauce);
             List<String> extras = selectedToppings();
             if (!extras.isEmpty()) {
-                label.append(" + ").append(String.join(", ", extras));
+                label.append(" -- ").append(String.join(", ", extras));
                 price += extras.size() * 0.75;
             }
             if (alfredoSauce.isSelected()) price += 1.00;
