@@ -14,5 +14,6 @@ public class AccountController {
     @FXML
     public void onDeleteAccount() {
         // TODO: add confirmation popup and delete logic
+        //Use Databases.removeEmployee(Session.id) -Maryn
     }
 }
