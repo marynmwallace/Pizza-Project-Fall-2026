@@ -10,7 +10,7 @@ import org.example.model.Session;
 import org.example.model.Users;
 
 public class ForgotPasswordController {
-    @FXML private TextField emailField;
+    @FXML private TextField idField;
     @FXML private Label errorLabel;
 
     @FXML
@@ -20,14 +20,14 @@ public class ForgotPasswordController {
 
     @FXML
     public void sendCode() throws IOException {
-        String email = Users.normalize(emailField.getText());
-        if (!Users.isAcceptable(email)) {
-            errorLabel.setText("Enter at least 8 characters.");
+        String id = idField.getText();
+        if (!Users.isAcceptableID(id)) {
+            errorLabel.setText("Enter at least 6 characters.");
             return;
         }
 
         String code = String.format("%06d", new Random().nextInt(1_000_000));
-        Session.resetEmail = email;
+        Session.resetEmail = id;
         Session.verificationCode = code;
         App.setRoot("login/verifyCode");
     }
