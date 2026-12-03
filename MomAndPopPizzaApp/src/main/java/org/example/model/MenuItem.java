@@ -1,5 +1,7 @@
 package org.example.model;
 
+import org.example.model.databases.Databases;
+
 public class MenuItem {
     public enum Category { PIZZA, SIDE, DRINK }
 
@@ -32,5 +34,22 @@ public class MenuItem {
 
     public MenuItem forCart(String cartName, double cartPrice) {
         return new MenuItem(cartName, description, cartPrice, photoKey, category, false);
+    }
+
+    /**
+     * Checks if the inventory has at least the given amount of the menu item.
+     * @param amount the amount to check.
+     * @return whether the inventory has the given amount of the menu item.
+     */
+    public boolean checkInStock(int amount) {
+        return Databases.checkInStock(this.name, amount);
+    }
+
+    /**
+     * Updates the inventory with the given modifier.
+     * @param modifier to add to the inventory. This parameter may be positive or negative.
+     */
+    public void updateStock(int modifier) {
+        Databases.updateStock(this.name, modifier);
     }
 }

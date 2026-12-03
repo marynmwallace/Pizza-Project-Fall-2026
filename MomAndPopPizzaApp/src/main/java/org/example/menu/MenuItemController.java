@@ -33,9 +33,25 @@ public class MenuItemController {
         countLabel.setText(String.valueOf(q));
     }
 
-    @FXML private void plus()      { Cart.add(item, 1);    refresh(); }
-    @FXML private void minus()     { Cart.decrement(item); refresh(); }
-    @FXML private void clearItem() { Cart.remove(item);    refresh(); }
+    @FXML private void plus() {
+        if(item.checkInStock(1)) {
+            Cart.add(item, 1);
+            item.updateStock(-1);
+            refresh();
+        }
+    }
+
+    @FXML private void minus() {
+        Cart.decrement(item);
+        item.updateStock(1);
+        refresh();
+    }
+
+    @FXML private void clearItem() {
+        item.updateStock(Cart.getQty(item));
+        Cart.remove(item);
+        refresh();
+    }
 
     @FXML
     private void select() throws IOException {

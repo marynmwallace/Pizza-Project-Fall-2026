@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import org.example.App;
 import org.example.model.Session;
 import org.example.model.Users;
+import org.example.model.databases.Databases;
 
 public class LoginController {
 
@@ -27,20 +28,18 @@ public class LoginController {
 
     @FXML
     public void handleLogin() throws IOException {
-        String email = Users.normalize(usernameField.getText());
+        String id = usernameField.getText();
         String password = passwordField.getText();
-        if (!Users.isAcceptable(email) || password == null || password.isEmpty()) {
-            errorLabel.setText("Enter at least 8 characters for e-mail, plus a password.");
+        if (!Users.isAcceptableID(id) || password == null || password.isEmpty()) {
+            errorLabel.setText("Enter at least 6 characters for employee id, plus a password.");
             return;
         }
-        if (Users.exists(email) && !Users.check(email, password)) {
+        if (Databases.authenticateLogin(id, password)) {
+            Session.id = id;
+            App.setRoot("home/home");
+        }
+        else {
             errorLabel.setText("E-mail or password is incorrect.");
-            return;
         }
-        if (!Users.exists(email)) {
-            Users.register(email, password);
-        }
-        Session.email = email;
-        App.setRoot("home/home");
     }
 }
