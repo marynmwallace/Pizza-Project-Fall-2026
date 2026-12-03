@@ -15,6 +15,7 @@ import org.example.components.Photos;
 import org.example.model.Cart;
 import org.example.model.MenuItem;
 import org.example.model.Session;
+import org.example.model.databases.Databases;
 
 public class ItemDetailController {
     @FXML private Label nameLabel, descriptionLabel;
@@ -105,5 +106,6 @@ public class ItemDetailController {
 
     private void addIf(List<String> extras, CheckBox box, String name) {
         if (box.isSelected()) extras.add(name);
+        Databases.updateStock(name, -1);
     }
 }
