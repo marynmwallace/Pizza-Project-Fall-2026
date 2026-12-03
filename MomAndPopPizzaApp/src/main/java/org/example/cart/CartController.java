@@ -89,7 +89,7 @@ public class CartController {
         return new HBox(l, spacer, r);
     }
 
-    @FXML private void clearCart() { Cart.clear(); render(); }
+    @FXML private void clearCart() { Cart.clearAndReturnToInventory(); render(); }
     @FXML private void goMenu() throws IOException { App.setRoot("menu/menu"); }
     @FXML private void goCheckout() throws IOException { App.setRoot("cart/checkout"); }
 }
