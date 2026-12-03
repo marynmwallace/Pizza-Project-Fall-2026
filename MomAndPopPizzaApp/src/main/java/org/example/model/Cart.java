@@ -1,5 +1,7 @@
 package org.example.model;
 
+import org.example.model.databases.Databases;
+
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -17,7 +19,28 @@ public class Cart {
     }
 
     public static void remove(MenuItem item) { lines.remove(item); }
-    public static void clear() { lines.clear(); }
+
+    /**
+     * First iterates through lines to put each MenuItem (Or each topping on a pizza) being removed from the cart back
+     * into the inventory, then clears lines.
+     */
+    public static void clear() {
+        for (MenuItem item : lines.keySet()) {
+            if (item.category() == MenuItem.Category.PIZZA) {
+                for(int i = 1; i <= lines.get(item); i++) {
+                    String[] splitOffToppings = item.name().split(" + ");
+                    String[] toppings = splitOffToppings[1].split(", ");
+                    for(String s : toppings) {
+                        Databases.updateStock(s, 1);
+                    }
+                }
+            }
+            else if (item.category() == MenuItem.Category.SIDE || item.category() == MenuItem.Category.DRINK) {
+                Databases.updateStock(item.name(), lines.get(item));
+            }
+        }
+        lines.clear();
+    }
 
     public static int totalCount() {
         return lines.values().stream().mapToInt(Integer::intValue).sum();
