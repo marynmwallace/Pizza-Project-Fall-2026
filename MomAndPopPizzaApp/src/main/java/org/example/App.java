@@ -5,6 +5,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.example.model.databases.Databases;
+
 import java.io.IOException;
 
 /**
@@ -21,6 +23,7 @@ public class App extends Application {
         stage.setTitle("Mom & Pop Pizza");
         stage.setScene(scene);
         stage.show();
+        Databases databases = new Databases(); //Initializes all the databases
     }
 
     public static void setRoot(String fxml) throws IOException {
