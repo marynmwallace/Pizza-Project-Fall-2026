@@ -24,10 +24,12 @@ public class CreateAccountController {
     @FXML
     public void handleCreateAccount() throws IOException {
         String emailValue = Users.normalize(email.getText());
+        String id = employeeID.getText();
         String pass = password.getText();
         String confirm = confirmPassword.getText();
 
-        if (!Users.isAcceptable(emailValue) || pass == null || pass.isEmpty() || confirm == null || confirm.isEmpty()) {
+        //Needs a check for invalid ID
+        if (!Users.isAcceptableEmail(emailValue) || pass == null || pass.isEmpty() || confirm == null || confirm.isEmpty()) {
             errorLabel.setText("Enter at least 8 characters for e-mail, plus password and confirm password.");
             return;
         }
@@ -35,13 +37,13 @@ public class CreateAccountController {
             errorLabel.setText("Password and confirm password must match.");
             return;
         }
-        if (Users.exists(emailValue)) {
+        if (Users.exists(id)) {
             errorLabel.setText("An account with that e-mail already exists.");
             return;
         }
 
-        Users.register(emailValue, pass);
-        Session.email = emailValue;
+        Users.register(id, pass, emailValue);
+        Session.id = emailValue;
         App.setRoot("home/home");
     }
 }
