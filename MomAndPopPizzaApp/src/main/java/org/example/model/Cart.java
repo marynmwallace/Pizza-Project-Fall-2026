@@ -24,12 +24,13 @@ public class Cart {
      * First iterates through lines to put each MenuItem (Or each topping on a pizza) being removed from the cart back
      * into the inventory, then clears lines.
      */
-    public static void clear() {
+    public static void clearAndReturnToInventory() {
         for (MenuItem item : lines.keySet()) {
             if (item.category() == MenuItem.Category.PIZZA) {
                 for(int i = 1; i <= lines.get(item); i++) {
-                    String[] splitOffToppings = item.name().split(" + ");
+                    String[] splitOffToppings = item.name().split(" -- ");
                     String[] toppings = splitOffToppings[1].split(", ");
+                    toppings[toppings.length - 1] = toppings[toppings.length - 1].substring(0, toppings[toppings.length - 1].length() - 1); //Removes the ")" on the end
                     for(String s : toppings) {
                         Databases.updateStock(s, 1);
                     }
@@ -39,6 +40,10 @@ public class Cart {
                 Databases.updateStock(item.name(), lines.get(item));
             }
         }
+        lines.clear();
+    }
+
+    public static void clear() {
         lines.clear();
     }
 
