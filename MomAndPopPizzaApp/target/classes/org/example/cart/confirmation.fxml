@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+
+<!-- Order completion message and next actions. -->
+<BorderPane styleClass="confirm-page" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.cart.ConfirmationController">
+    <center>
+        <StackPane styleClass="pad-t16-r22-b8-l22">
+            <VBox styleClass="page-panel, space-6, pad-t10-r16-b12-l16" >
+<Label text="Confirmation" styleClass="page-title" />
+            <VBox alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="space-8">
+                <Label fx:id="messageLabel" wrapText="true" styleClass="order-id" />
+                <Label fx:id="detailLabel" wrapText="true" styleClass="order-id" />
+                <VBox alignment="CENTER" styleClass="space-8, max-width-150, pad-t30-r0-b0-l0">
+                    
+                    <Button text="Print Receipt" onAction="#viewReceipt" styleClass="dark-button" />
+                    <Button text="←  Back to Home" onAction="#goHome" styleClass="outline-button" />
+                </VBox>
+            </VBox>
+        </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox styleClass="navbar-container, pad-t0-r0-b15-l0">
+            <fx:include source="../components/navbar.fxml" />
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ScrollPane?>
+
+<!-- Menu item details and pizza customization controls. -->
+<BorderPane styleClass="app-page" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.menu.ItemDetailController">
+    <fx:define>
+        <ToggleGroup fx:id="sizeGroup" />
+        <ToggleGroup fx:id="sauceGroup" />
+        <ToggleGroup fx:id="crustGroup" />
+    </fx:define>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll">
+            <VBox styleClass="space-12, pad-t12-r16-b8-l16">
+
+                <StackPane>
+                    <StackPane fx:id="heroPane" styleClass="hero-wrap" />
+                    <BorderPane pickOnBounds="false">
+                        <left>
+                            <Button text="←  Back to menu" onAction="#backToMenu" styleClass="chip-button" BorderPane.alignment="TOP_LEFT" />
+                        </left>
+                    </BorderPane>
+                </StackPane>
+
+                <VBox styleClass="cream-card, space-12, pad-t16-r18-b16-l18">
+                    
+                    <Label fx:id="nameLabel" styleClass="detail-name" />
+                    <Label fx:id="descriptionLabel" wrapText="true" styleClass="card-copy" />
+
+                    <HBox styleClass="space-28">
+                        <VBox fx:id="sizeBox" styleClass="space-6">
+                            <Label text="Size" styleClass="card-heading" />
+                            <RadioButton fx:id="smallSize" text="Small     10-inch Personal Pizza          $6.99" toggleGroup="$sizeGroup" onAction="#updatePrice" styleClass="fill-width" />
+                            <RadioButton fx:id="mediumSize" text="Medium     12-inch 8 slice Pizza          $10.00" toggleGroup="$sizeGroup" selected="true" onAction="#updatePrice" styleClass="fill-width" />
+                            <RadioButton fx:id="largeSize" text="Large     16-inch 8 slice Pizza          $15.99" toggleGroup="$sizeGroup" onAction="#updatePrice" styleClass="fill-width" />
+                            <RadioButton fx:id="extraLargeSize" text="Extra Large     18-inch 12 slice Pizza          $19.99" toggleGroup="$sizeGroup" onAction="#updatePrice" styleClass="fill-width" />
+                        </VBox>
+
+                        <HBox fx:id="customizeBox" styleClass="space-24">
+                            <VBox styleClass="space-6">
+                                <Label text="Sauce" styleClass="card-heading" />
+                                <RadioButton fx:id="tomatoSauce" text="Tomato" toggleGroup="$sauceGroup" selected="true" />
+                                <RadioButton fx:id="marinaraSauce" text="Marinara" toggleGroup="$sauceGroup" />
+                                <RadioButton fx:id="alfredoSauce" text="Alfredo" toggleGroup="$sauceGroup" />
+                            </VBox>
+                            <VBox styleClass="space-6">
+                                <Label text="Crust" styleClass="card-heading" />
+                                <RadioButton fx:id="regularCrust" text="Regular" toggleGroup="$crustGroup" selected="true" />
+                                <RadioButton fx:id="panCrust" text="Pan" toggleGroup="$crustGroup" />
+                                <RadioButton fx:id="thinCrust" text="Thin" toggleGroup="$crustGroup" />
+                            </VBox>
+                            <VBox styleClass="space-6">
+                                <Label text="Toppings" styleClass="card-heading" />
+                                <HBox styleClass="space-16">
+                                    <VBox styleClass="space-4">
+                                        <CheckBox fx:id="pepperoniBox" text="Pepperoni" />
+                                        <CheckBox fx:id="baconBox" text="Bacon" />
+                                        <CheckBox fx:id="hamBox" text="Ham" />
+                                        <CheckBox fx:id="anchovyBox" text="Anchovies" />
+                                        <CheckBox fx:id="teriyakiChickenBox" text="Teriyaki Chicken" />
+                                    </VBox>
+                                    <VBox styleClass="space-4">
+                                        <CheckBox fx:id="beefBox" text="Beef" />
+                                        <CheckBox fx:id="mushroomBox" text="Mushroom" />
+                                        <CheckBox fx:id="extraCheeseBox" text="Extra Cheese" />
+                                        <CheckBox fx:id="onionBox" text="Onion" />
+                                    </VBox>
+                                    <VBox styleClass="space-4">
+                                        <CheckBox fx:id="sausageBox" text="Sausage" />
+                                        <CheckBox fx:id="bananaBox" text="Banana Pepper" />
+                                        <CheckBox fx:id="tomatoBox" text="Tomato" />
+                                        <CheckBox fx:id="basilBox" text="Basil" />
+                                    </VBox>
+                                    <VBox styleClass="space-4">
+                                        <CheckBox fx:id="pineappleBox" text="Pineapple" />
+                                        <CheckBox fx:id="jalapenoBox" text="Jalapeno" />
+                                        <CheckBox fx:id="bellPepperBox" text="Bell Pepper" />
+                                        <CheckBox fx:id="oliveBox" text="Olives" />
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <VBox alignment="CENTER" styleClass="space-10">
+            <HBox alignment="CENTER" styleClass="space-10">
+                <Button fx:id="addToCartButton" text="Add to Cart" onAction="#addToCart" styleClass="dark-button" />
+                <ToggleButton fx:id="customizeToggle" text="Customize" onAction="#updateMode" styleClass="brown-button, customize-toggle" />
+            </HBox>
+            <HBox styleClass="navbar-container, pad-t0-r0-b15-l0">
+                <fx:include source="../components/navbar.fxml" />
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
