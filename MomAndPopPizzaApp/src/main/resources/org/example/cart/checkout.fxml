@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ComboBox?>
+
+<!-- Pickup or delivery details, payment choices, and order summary. -->
+<BorderPane styleClass="app-page" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.cart.CheckoutController">
+    <fx:define>
+        <ToggleGroup fx:id="orderType" />
+        <ToggleGroup fx:id="paymentType" />
+    </fx:define>
+    <center>
+        <StackPane styleClass="pad-t16-r22-b8-l22">
+            <VBox styleClass="page-panel, space-6, pad-t10-r14-b12-l14" >
+<Label text="Checkout" styleClass="page-title" />
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll" VBox.vgrow="ALWAYS">
+                <GridPane styleClass="grid-hgap-14">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="64" />
+                        <ColumnConstraints percentWidth="36" />
+                    </columnConstraints>
+
+                    <!-- LEFT: white card -->
+                    <VBox GridPane.columnIndex="0" styleClass="cream-card, space-8, pad-t12-r14-b12-l14">
+
+                        <VBox styleClass="space-1">
+                            <Label text="Order Type" styleClass="card-heading" />
+                            <Label text="Please select one option from below." styleClass="card-copy" />
+                        </VBox>
+                        <HBox styleClass="space-14">
+                            <RadioButton fx:id="pickupRadio" text="Pickup" toggleGroup="$orderType" selected="true" onAction="#updateOrderType" HBox.hgrow="ALWAYS" styleClass="tile-radio, fill-width" />
+                            <RadioButton fx:id="deliveryRadio" text="Delivery" toggleGroup="$orderType" onAction="#updateOrderType" HBox.hgrow="ALWAYS" styleClass="tile-radio, fill-width" />
+                        </HBox>
+
+                        <VBox styleClass="checkout-customer-lookup">
+                            <Label text="Customer Phone" styleClass="card-heading" />
+                            <HBox styleClass="space-8">
+                                <TextField fx:id="customerPhoneField" promptText="10-digit phone number" HBox.hgrow="ALWAYS" styleClass="fill-width" />
+                                <Button text="Check" onAction="#lookupCustomer" styleClass="dark-button, customer-lookup-button" />
+                                <Button fx:id="newCustomerButton" text="Add New Customer" styleClass="light-button, new-customer-button" />
+                            </HBox>
+                            <Label fx:id="customerLookupLabel" wrapText="true" styleClass="card-copy" />
+                            <VBox fx:id="newCustomerBox" styleClass="checkout-new-customer, space-8"
+                                  visible="false" managed="false">
+                                <Label text="New Customer Details" styleClass="card-heading" />
+                                <TextField fx:id="customerNameField" promptText="Customer name" />
+                                <TextField fx:id="customerAddressField" promptText="Street, city, ZIP" />
+                                <TextField fx:id="landmarkField" promptText="Nearest landmark" />
+                                <TextField fx:id="customerAccountTypeField" promptText="Account type / payment method" />
+                                <Button fx:id="saveCustomerButton" text="Save Customer" styleClass="dark-button, fill-width" />
+                            </VBox>
+                        </VBox>
+
+                        <!-- Shown only while Pickup is selected -->
+                        <HBox styleClass="info-box, checkout-pickup-info, space-12" visible="${pickupRadio.selected}" managed="${pickupRadio.selected}">
+                            <VBox HBox.hgrow="ALWAYS" styleClass="checkout-pickup-details">
+                                <Label text="Store Pickup Information" styleClass="card-heading" />
+                                <Label text="4971 Sales Pkwy S" styleClass="card-copy" />
+                                <Label text="Marietta, GA 30060" styleClass="card-copy" />
+                                <Label text="United States" styleClass="card-copy" />
+                                <Label text="(678) 555-0444" styleClass="card-copy" />
+                            </VBox>
+                            <StackPane styleClass="map-placeholder, checkout-pickup-map" HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <VBox fx:id="addressBox" styleClass="checkout-delivery-details">
+                            <VBox fx:id="deliveryAddressInputBox" styleClass="space-8">
+                                <Label fx:id="addressLabel" text="Delivery Address" styleClass="card-heading" />
+                                <TextField fx:id="addressField" promptText="Street, city, ZIP" />
+                            </VBox>
+                            <StackPane fx:id="deliveryMap" styleClass="map-placeholder, checkout-delivery-map"
+                                       visible="false" managed="false" />
+                        </VBox>
+
+                        <VBox styleClass="checkout-delivery-details">
+                            <Label fx:id="timeLabel" text="Time Window" styleClass="card-heading" />
+                            <ComboBox fx:id="timeSlotBox" promptText="Select a time window" styleClass="fill-width" />
+                        </VBox>
+
+                        <VBox styleClass="space-1">
+                            <Label text="Payment Method" styleClass="card-heading" />
+                            <Label text="Select customer's preferred payment method." styleClass="card-copy" />
+                        </VBox>
+                        <HBox styleClass="space-12">
+                            <RadioButton fx:id="applePayRadio" text="Apple Pay" toggleGroup="$paymentType" selected="true" onAction="#updatePayment" HBox.hgrow="ALWAYS" styleClass="tile-radio, pay-tile, fill-width" />
+                            <RadioButton fx:id="googlePayRadio" text="Google Pay" toggleGroup="$paymentType" onAction="#updatePayment" HBox.hgrow="ALWAYS" styleClass="tile-radio, pay-tile, fill-width" />
+                            <RadioButton fx:id="cardRadio" text="Credit/Debit" toggleGroup="$paymentType" onAction="#updatePayment" HBox.hgrow="ALWAYS" styleClass="tile-radio, pay-tile, fill-width" />
+                            <RadioButton fx:id="cashRadio" text="Cash" toggleGroup="$paymentType" onAction="#updatePayment" HBox.hgrow="ALWAYS" styleClass="tile-radio, pay-tile, fill-width" />
+                        </HBox>
+
+                        <Label fx:id="cashHintLabel" wrapText="true" text="Cash orders are confirmed by an employee after payment is received." styleClass="card-copy" />
+
+                        <VBox fx:id="cardBox" styleClass="space-8">
+                            <TextField fx:id="cardNumberField" promptText="Card number" />
+                            <HBox styleClass="space-8">
+                                <TextField fx:id="expiryField" promptText="MM/YY" styleClass="pref-width-100" />
+                                <PasswordField fx:id="cvvField" promptText="CVV" styleClass="pref-width-80" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- RIGHT: order detail card -->
+                    <VBox GridPane.columnIndex="1" styleClass="cream-card, space-10, max-height-unbounded, pad-t15-r15-b15-l15">
+                        
+                        <Label text="Order Detail" styleClass="card-heading" />
+                        <VBox fx:id="summaryBox" styleClass="space-4" />
+                        <Label fx:id="errorLabel" />
+                        <Button fx:id="confirmButton" text="Confirm Order" onAction="#placeOrder" styleClass="dark-button, fill-width" />
+                        <Button text="Back to Cart" onAction="#backToCart" styleClass="light-button, grey-button, fill-width" />
+                    </VBox>
+                </GridPane>
+            </ScrollPane>
+        </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox styleClass="navbar-container, pad-t0-r0-b15-l0">
+            <fx:include source="../components/navbar.fxml" />
+        </HBox>
+    </bottom>
+</BorderPane>
