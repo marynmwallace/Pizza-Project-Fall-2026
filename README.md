@@ -6,4 +6,6 @@ There is no way to create an admin account from within the app. This is intentio
 
 Default customer phone number: 0000000000
 
-Credit Card Number - any number will work
+Credit/Debit Card Number - Any 16 digit number will work
+                         - Any future experation date MM/YY
+                         - Any 3 digit CVV
