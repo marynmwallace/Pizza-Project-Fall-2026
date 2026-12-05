@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+
+<!-- Cart contents, quantity controls, and order summary. -->
+<BorderPane styleClass="app-page" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.cart.CartController">
+    <center>
+        <StackPane styleClass="pad-t16-r22-b8-l22">
+            <VBox styleClass="page-panel, space-6, pad-t10-r16-b12-l16" >
+<Label text="Cart" styleClass="page-title" />
+            <StackPane VBox.vgrow="ALWAYS">
+                <VBox fx:id="emptyPane" alignment="CENTER" styleClass="empty-cart, space-12">
+                    <StackPane>
+                        <Region styleClass="photo, pizza-slice, photo-watermark" />
+                        <Region styleClass="cart-empty-icon" />
+                    </StackPane>
+                    <Label text="No items have been added yet." styleClass="empty-copy" />
+                    <Label text="Browse the menu and add some delicious food!" styleClass="empty-copy" />
+                    <Button text="Browse the Menu" onAction="#goMenu" styleClass="order-button" />
+                </VBox>
+
+                <ScrollPane fx:id="filledPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll">
+                    <VBox styleClass="space-6">
+                        <Label fx:id="itemCountLabel" styleClass="card-copy" />
+                        <GridPane styleClass="grid-hgap-14">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="64" />
+                                <ColumnConstraints percentWidth="36" />
+                            </columnConstraints>
+                            <VBox fx:id="itemsBox" GridPane.columnIndex="0" styleClass="space-8" />
+                            <VBox fx:id="summaryCard" GridPane.columnIndex="1" styleClass="cream-card, space-10, max-height-unbounded, pad-t15-r15-b15-l15">
+                                
+                                <Label text="Order Detail" styleClass="card-heading" />
+                                <VBox fx:id="receiptBox" styleClass="space-4" />
+                                <Button fx:id="clearButton" text="Remove All Items" onAction="#clearCart" styleClass="light-button, grey-button, fill-width" />
+                                <Button fx:id="checkoutButton" text="Checkout  →" onAction="#goCheckout" styleClass="dark-button, fill-width" />
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                </ScrollPane>
+            </StackPane>
+        </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox styleClass="navbar-container, pad-t0-r0-b15-l0">
+            <fx:include source="../components/navbar.fxml" />
+        </HBox>
+    </bottom>
+</BorderPane>

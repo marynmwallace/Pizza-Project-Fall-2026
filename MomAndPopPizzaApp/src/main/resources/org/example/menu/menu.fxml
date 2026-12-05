@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+
+<!-- Menu categories and build-your-own pizza entry point. -->
+<BorderPane styleClass="app-page, menu-page" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.menu.MenuController">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="plain-scroll">
+            <VBox styleClass="space-20, pad-t20-r20-b20-l20">
+                <HBox alignment="TOP_CENTER" styleClass="space-20">
+                    <VBox styleClass="space-10">
+                        <Label text="Presets" styleClass="section-title, menu-section-title" />
+                        <GridPane fx:id="pizzaGrid" styleClass="menu-grid" />
+                    </VBox>
+                    <VBox alignment="TOP_CENTER" styleClass="space-6">
+                        <Label text=" " styleClass="section-title" />
+                        <StackPane styleClass="create-tile">
+                            <Button fx:id="createCustomPizzaButton" text="" styleClass="tile-button" />
+                            <HBox fx:id="customPizzaCounterBox" alignment="CENTER" styleClass="custom-pizza-counter, space-4"
+                                  StackPane.alignment="BOTTOM_CENTER" visible="false" managed="false">
+                                <Button fx:id="decrementCustomPizzaButton" text="-" />
+                                <Label fx:id="customPizzaCountLabel" text="0" styleClass="card-copy" />
+                                <Button fx:id="incrementCustomPizzaButton" text="+" />
+                                <Button fx:id="clearCustomPizzaButton" text="x" />
+                            </HBox>
+                        </StackPane>
+                        <Button fx:id="createCustomPizzaLabelButton" text="Create Your Own Pizza"
+                                styleClass="menu-item-label-button" />
+                    </VBox>
+                </HBox>
+                <HBox alignment="TOP_CENTER" styleClass="space-20">
+                    <VBox styleClass="space-10">
+                        <Label text="Sides" styleClass="section-title, menu-section-title" />
+                        <GridPane fx:id="sideGrid" styleClass="menu-grid" />
+                    </VBox>
+                    <VBox styleClass="space-10">
+                        <Label text="Drinks" styleClass="section-title, menu-section-title" />
+                        <GridPane fx:id="drinkGrid" styleClass="menu-grid" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <VBox alignment="CENTER" styleClass="space-8">
+            <HBox alignment="CENTER">
+                <Button fx:id="proceedToCartButton" text="Proceed to Cart"
+                        visible="false" managed="false" styleClass="dark-button, menu-proceed-button" />
+            </HBox>
+            <HBox styleClass="navbar-container, pad-t0-r0-b15-l0">
+                <fx:include source="../components/navbar.fxml" />
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

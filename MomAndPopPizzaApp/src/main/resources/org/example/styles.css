@@ -1,0 +1,1151 @@
+/* =====================================================================
+   ROOT SETTINGS — edit the shared palette and base type here.
+   JavaFX supports looked-up color tokens and reusable sizing/spacing classes.
+   ===================================================================== */
+.root {
+    -fx-font-size: 11;
+    page-top: #d98227;
+    page-mid: #a45b1c;
+    page-bottom: #583314;
+    color-ink: #222222;
+    color-black: #000000;
+    color-muted-ink: #333333;
+    color-placeholder-text: #888888;
+    color-link: #3b2a8c;
+    color-error: #d32f2f;
+    color-danger: #c91818;
+    color-danger-hover: #a31313;
+    color-success: #1e8e3e;
+    color-border: #555555;
+    color-selected-border: #d9606a;
+    color-soft-border: #dddddd;
+    color-map-placeholder: #dfe3e6;
+    color-control-muted: #e6e6e6;
+    color-photo-placeholder: #e8d5c0;
+    color-hover: #f0f0f0;
+    color-nav-selected: #f1c6aa;
+    color-build-placeholder: #f6e3c4;
+    color-tile-selected: #ffe8e8;
+    color-nav-surface: #fff2e9;
+    color-card-surface: #fff7f0;
+    color-brown-deep: #6b3b17;
+    color-transparent: rgba(0, 0, 0, 0);
+    color-white: #ffffff;
+    color-shadow: rgba(0, 0, 0, 0.18);
+    color-panel-overlay: rgba(255, 255, 255, 0.18);
+    color-overlay: rgba(0, 0, 0, 0.68);
+}
+
+/* =====================================================================
+   IMAGE ADDRESSES — replace paths here when you add or change pictures.
+   Files are expected under src/main/resources/org/example/images/.
+   ===================================================================== */
+.login { -fx-background-image: url("img/1004.jpg"); }
+.photo.hawaiian { -fx-background-image: url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"); }
+.photo.chicken { -fx-background-image: url("https://sudachirecipes.com/wp-content/uploads/2022/08/teriyaki-chicken-pizza-thumbnail.jpg"); }
+.photo.pepperoni { -fx-background-image: url("https://www.thecookierookie.com/wp-content/uploads/2023/09/meat-lovers-pizza-recipe-4-e1702927512990-1200x960.jpg"); }
+.photo.meatlovers { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4xrMTLps0QiEYp5HNU9qBZ2K7ltJQArCGejvjNLoHTX_8d_jtQA57z_s&s=10"); }
+.photo.margherita { -fx-background-image: url("https://kitchenswagger.com/wp-content/uploads/2023/05/margherita-pizza-close.jpg"); }
+.photo.veggie { -fx-background-image: url("https://cookieandkate.com/images/2020/10/best-veggie-pizza-recipe-1.jpg"); }
+.photo.knots { -fx-background-image: url("https://www.oliveandmango.com/images/uploads/2023_10_17_easy_homemade_garlic_knots_5.jpg"); }
+.photo.cola { -fx-background-image: url("https://mobileimages.lowes.com/productimages/8f18068e-ac9b-4e7b-bcd9-9e463fff6eb7/69707313.jpeg"); }
+.photo.sprite { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6rTHhg5bTkGNl19MXJ1mrEbEGmIslOJTFX7Wwu6PWJw&s=10"); }
+.photo.gingerale { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAiRtAbet7GYzGaabYqeqsE7-7p7cj51nLb_uhSILq0A&s=10"); }
+.photo.fanta { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz2STlGBeJffcprU2XFw5r7QqHHDBxzfoWXzC6cgfSxw&s=10"); }
+.photo.pepsi { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTBcdbnAI4zS2206AyL_8BnG-48cfSPjDbMnrdQG0dhQ&s=10"); }
+.create-tile { -fx-background-image: url("https://images.unsplash.com/photo-1670819917475-d42114832433?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMJA3fDA%3D"); }
+.checkout-pickup-map { -fx-background-image: url("img/storelocation.png"); }
+.checkout-delivery-map { -fx-background-image: url("img/deliverylocation.png"); }
+
+/* Featured photo slots keep their full size while images are being added. */
+.photo {
+    -fx-background-color: color-photo-placeholder;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+.photo-featured {
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-min-height: 280;
+    -fx-pref-height: 280;
+    -fx-max-height: 280;
+}
+
+.photo-thumb {
+    -fx-min-width: 84;
+    -fx-pref-width: 84;
+    -fx-max-width: 84;
+    -fx-min-height: 68;
+    -fx-pref-height: 68;
+    -fx-max-height: 68;
+    -fx-background-radius: 6;
+}
+
+
+/* =====================================================================
+   SHARED SIZING + SPACING + PADDING — edit utilities once to update FXML users.
+   ===================================================================== */
+.space-0 { -fx-spacing: 0; }
+.space-1 { -fx-spacing: 1; }
+.space-3 { -fx-spacing: 3; }
+.space-4 { -fx-spacing: 4; }
+.space-6 { -fx-spacing: 6; }
+.space-8 { -fx-spacing: 8; }
+.space-10 { -fx-spacing: 10; }
+.space-12 { -fx-spacing: 12; }
+.space-14 { -fx-spacing: 14; }
+.space-15 { -fx-spacing: 15; }
+.space-16 { -fx-spacing: 16; }
+.space-24 { -fx-spacing: 24; }
+.space-28 { -fx-spacing: 28; }
+.space-40 { -fx-spacing: 40; }
+.fill-width { -fx-max-width: infinity; }
+.grid-hgap-14 { -fx-hgap: 14; }
+.graphic-gap-2 { -fx-graphic-text-gap: 2; }
+.max-height-unbounded { -fx-max-height: infinity; }
+.max-width-150 { -fx-max-width: 150; }
+.max-width-310 { -fx-max-width: 310; }
+.max-width-420 { -fx-max-width: 420; }
+.pref-width-100 { -fx-pref-width: 100; }
+.pref-width-140 { -fx-pref-width: 140; }
+.pref-width-80 { -fx-pref-width: 80; }
+.account-panel { -fx-min-width: 348; -fx-max-width: 348; -fx-min-height: 171; -fx-max-height: 171; }
+.menu-proceed-button {
+    -fx-min-width: 140;
+    -fx-pref-width: 140;
+    -fx-max-width: 140;
+}
+.custom-pizza-counter {
+    -fx-background-color: color-nav-surface;
+    -fx-background-radius: 6;
+    -fx-padding: 3 6 3 6;
+}
+.pad-t10-r14-b12-l14 { -fx-padding: 10 14 12 14; }
+.pad-t10-r16-b12-l16 { -fx-padding: 10 16 12 16; }
+.pad-t12-r14-b12-l14 { -fx-padding: 12 14 12 14; }
+.pad-t12-r16-b8-l16 { -fx-padding: 12 16 8 16; }
+.pad-t15-r15-b15-l15 { -fx-padding: 15 15 15 15; }
+.pad-t16-r18-b16-l18 { -fx-padding: 16 18 16 18; }
+.pad-t16-r22-b8-l22 { -fx-padding: 16 22 8 22; }
+.pad-t20-r19-b20-l19 { -fx-padding: 20 19 20 19; }
+.pad-t20-r20-b20-l20 { -fx-padding: 20 20 20 20; }
+.pad-t0-r0-b15-l0 { -fx-padding: 0 0 15 0; }
+.pad-t2-r4-b2-l4 { -fx-padding: 2 4 2 4; }
+.pad-t2-r6-b2-l6 { -fx-padding: 2 6 2 6; }
+.pad-t4-r6-b4-l6 { -fx-padding: 6 7 6 7; }
+.pad-t3-r3-b3-l3 { -fx-padding: 5 5 5 5; }
+.pad-t3-r5-b3-l5 { -fx-padding: 3 5 3 5; }
+.pad-t2-r2-b2-l2 { -fx-padding: 3 3 3 3; }
+.pad-t38-r19-b0-l19 { -fx-padding: 18 19 0 19; }
+.pad-t20-r24-b20-l24 { -fx-padding: 20 24 20 24; }
+.pad-t15-r0-b0-l0 { -fx-padding: 15 0 0 0; }
+.pad-t30-r0-b0-l0 { -fx-padding: 30 0 0 0; }
+.pad-t5-r5-b5-l5 { -fx-padding: 5 5 5 5; }
+.pad-t6-r0-b0-l0 { -fx-padding: 6 0 0 0; }
+.pad-t8-r8-b8-l8 { -fx-padding: 8 8 8 8; }
+
+/* HOME AND FEATURED CARDS */
+.home-page {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        page-top 0%,
+        page-mid 48%,
+        page-bottom 100%
+    );
+}
+
+.featured-content {
+    -fx-alignment: center;
+}
+
+.section-title {
+    -fx-alignment: center;
+    -fx-max-width: infinity;
+    -fx-font-size: 14;
+    -fx-text-fill: color-white;
+}
+
+.featured-row {
+    -fx-alignment: center;
+}
+
+.featured-card {
+    -fx-pref-width: 136;
+    -fx-pref-height: 174;
+    /* -fx-background-color: color-transparent; */
+    -fx-background-radius: 4;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.featured-card .image-view {
+    -fx-fit-width: 136;
+    -fx-fit-height: 174;
+}
+
+.featured-caption {
+    -fx-alignment: center-left;
+    -fx-padding: 24 8 8 8;
+    -fx-background-color: linear-gradient(
+        to bottom,
+        color-transparent,
+        color-overlay
+    );
+    -fx-text-fill: color-white;
+    -fx-font-size: 12;
+}
+
+.order-button {
+    -fx-pref-width: 156;
+    -fx-pref-height: 22;
+    -fx-background-color: color-ink;
+    -fx-background-radius: 3;
+    -fx-text-fill: color-white;
+    -fx-font-size: 7;
+}
+
+
+
+
+/* NAVIGATION */
+.navbar-container {
+    -fx-alignment: center;
+}
+
+.navbar {
+    -fx-alignment: center;
+    -fx-background-color: color-nav-surface;
+    -fx-background-radius: 18;
+}
+
+.nav-button {
+    -fx-pref-width: 50;
+    -fx-pref-height: 34;
+    -fx-content-display: top;
+    -fx-alignment: center;
+    -fx-background-color: color-transparent;
+    -fx-background-radius: 14;
+    -fx-text-fill: color-ink;
+    -fx-font-size: 11;
+    -fx-cursor: hand;
+}
+
+.nav-button {
+    -fx-background-color: color-transparent;
+    -fx-background-radius: 14;
+}
+
+.nav-button:selected {
+    -fx-background-color: color-nav-selected;
+}
+
+.nav-button:selected .nav-icon {
+    -fx-fill: color-ink;
+}
+
+.nav-button:not(:selected) .nav-icon {
+    -fx-fill: color-ink;
+}
+
+
+
+
+
+/* LOGIN AND ACCOUNT ACCESS */
+.title-small {
+    -fx-font-family: "Gochi Hand";
+    -fx-font-size: 30;
+    -fx-text-fill: color-ink;
+}
+
+.title-big {
+    -fx-font-family: "Chelsea Market";
+    -fx-font-size: 48;
+    -fx-text-fill: color-ink;
+}
+
+.login {
+    -fx-alignment: center;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.login .text-field,
+.login .password-field {
+    -fx-background-color: color-white;
+    -fx-background-radius: 6;
+    -fx-text-fill: color-ink;
+    -fx-prompt-text-fill: color-placeholder-text;
+    -fx-font-size: 11;
+    -fx-pref-height: 28;
+}
+
+.login-form {
+    -fx-alignment: center;
+    -fx-pref-width: 310;
+    -fx-max-width: 310;
+}
+
+.login-credentials {
+    -fx-alignment: center;
+}
+
+.forgot-row {
+    -fx-alignment: center-right;
+    -fx-max-width: infinity;
+}
+
+.form-box {
+    -fx-alignment: center;
+    -fx-pref-width: 310;
+    -fx-max-width: 310;
+}
+
+.form-row {
+    -fx-alignment: center;
+}
+
+.button-row {
+    -fx-alignment: center;
+    -fx-spacing: 10;
+}
+
+.input {
+    -fx-pref-width: 150;
+}
+
+.input-wide {
+    -fx-pref-width: 310;
+}
+
+.dark-button {
+    -fx-background-color: color-ink;
+    -fx-text-fill: color-white;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+    -fx-pref-height: 28;
+    -fx-cursor: hand;
+    -fx-max-width: infinity;
+    -fx-pref-width: 150;
+}
+
+.dark-button:hover {
+    -fx-background-color: color-black;
+}
+
+.light-button {
+    -fx-background-color: color-white;
+    -fx-text-fill: color-ink;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+    -fx-pref-height: 28;
+    -fx-cursor: hand;
+    -fx-max-width: infinity;
+    -fx-pref-width: 150;
+}
+
+.light-button:hover {
+    -fx-background-color: color-hover;
+}
+
+.forgot-link {
+    -fx-text-fill: color-link;
+    -fx-underline: true;
+    -fx-font-size: 10;
+    -fx-border-color: color-transparent;
+}
+
+#errorLabel {
+    -fx-text-fill: color-error;
+    -fx-font-weight: bold;
+}
+
+.form-heading {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: color-ink;
+}
+
+.form-copy {
+    -fx-font-size: 11;
+    -fx-text-fill: color-ink;
+    -fx-wrap-text: true;
+    -fx-max-width: 310;
+}
+
+/* ORDER CONFIRMATION */
+.confirm-page {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        page-top 0%,
+        page-mid 48%,
+        page-bottom 100%
+    );
+}
+
+.confirm-card {
+    -fx-background-color: color-card-surface;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, color-shadow, 12, 0, 0, 4);
+}
+
+.confirm-title {
+    -fx-font-size: 20;
+    -fx-font-weight: bold;
+    -fx-text-fill: color-ink;
+}
+
+.confirm-copy {
+    -fx-font-size: 13;
+    -fx-text-fill: color-muted-ink;
+    -fx-wrap-text: true;
+}
+
+
+/* =====================================================================
+   APP-WIDE THEME AND TEXT OVERRIDES
+   ===================================================================== */
+
+.app-page,
+.confirm-page {
+    -fx-background-color: linear-gradient(
+        to bottom,
+        page-top 0%,
+        page-mid 48%,
+        page-bottom 100%
+    );
+}
+
+/* ---- Black text on app pages (overrides the color-white .section-title) ---- */
+.app-page .label,
+.app-page .radio-button,
+.app-page .check-box {
+    -fx-text-fill: color-black;
+}
+
+/* White text where it sits directly on the gradient / photos (per mockups) */
+.app-page .section-title,
+.app-page .featured-caption,
+.menu-card .label {
+    -fx-text-fill: color-white;
+}
+
+.menu-card .card-heading {
+    -fx-font-size: 8;
+    -fx-font-weight: normal;
+}
+
+/* ---- Thumbnail slot on menu cards ---- */
+.thumb-pane {
+    -fx-min-width: 140;
+    -fx-pref-width: 140;
+    -fx-max-width: 140;
+    -fx-min-height: 104;
+    -fx-pref-height: 104;
+    -fx-max-height: 104;
+    -fx-background-color: color-photo-placeholder;   /* placeholder until a photo is set */
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.thumb-pane .image-view {
+    -fx-fit-width: 140;
+    -fx-fit-height: 104;
+}
+
+.thumb-pane .photo { -fx-background-radius: 10; }
+
+
+
+/* =====================================================================
+   REUSABLE APP COMPONENTS
+   ===================================================================== */
+
+/* ---- scroll panes with no visible chrome ---- */
+.plain-scroll,
+.plain-scroll > .viewport {
+    -fx-background: color-transparent;
+    -fx-background-color: color-transparent;
+}
+
+/* ---- translucent page panel (cart, checkout, confirmations, account) ---- */
+.page-panel {
+    -fx-background-color: color-panel-overlay;
+    -fx-background-radius: 8;
+}
+
+.page-title {
+    -fx-font-size: 22;
+    -fx-text-fill: color-black;
+}
+
+/* ---- color-white cards ---- */
+.cream-card {
+    -fx-background-color: color-white;
+    -fx-background-radius: 8;
+}
+
+.menu-card {
+    -fx-background-color: color-transparent;
+    -fx-min-width: 160;
+    -fx-pref-width: 160;
+    -fx-max-width: 160;
+    -fx-min-height: 154;
+    -fx-pref-height: 154;
+    -fx-max-height: 154;
+    -fx-background-radius: 10;
+}
+
+.card-heading {
+    -fx-font-size: 11;
+    -fx-font-weight: bold;
+}
+
+.card-copy {
+    -fx-font-size: 9;
+    -fx-wrap-text: true;
+}
+
+.detail-name {
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+}
+
+.empty-copy {
+    -fx-font-size: 11;
+}
+
+/* ---- item detail: hero image + overlay buttons ---- */
+.hero-wrap {
+    -fx-min-height: 140;
+    -fx-pref-height: 140;
+    -fx-background-color: color-photo-placeholder;      /* placeholder until the photo loads */
+    -fx-background-radius: 10;
+}
+
+.hero-wrap .photo { -fx-background-radius: 10; }
+
+.chip-button,
+.mode-toggle {
+    -fx-background-color: color-ink;
+    -fx-text-fill: color-white;
+    -fx-font-size: 10;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.mode-toggle:selected {
+    -fx-background-color: color-black;
+}
+
+.mode-switch {
+}
+
+/* ---- menu: build-your-own image tile ---- */
+.create-tile {
+    -fx-background-color: color-build-placeholder;      /* placeholder; add -fx-background-image to show a photo */
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-radius: 6;
+    -fx-min-height: 150;
+    -fx-pref-height: 150;
+    -fx-max-width: infinity;
+}
+
+.tile-button {
+    -fx-background-color: color-transparent;
+    -fx-text-fill: color-black;
+    -fx-font-size: 16;
+    -fx-max-width: infinity;
+    -fx-max-height: infinity;
+    -fx-cursor: hand;
+}
+
+/* ---- checkout tiles (RadioButtons drawn as tiles; the round dot is hidden) ---- */
+.tile-radio {
+    -fx-background-color: color-control-muted;
+    -fx-background-radius: 6;
+    -fx-border-color: color-border;
+    -fx-border-radius: 6;
+    -fx-pref-height: 40;
+    -fx-alignment: center;
+    -fx-text-fill: color-black;
+    -fx-font-size: 10;
+    -fx-cursor: hand;
+}
+
+.tile-radio .radio {
+    -fx-opacity: 0;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-min-width: 0;
+}
+
+.tile-radio:selected {
+    -fx-background-color: color-tile-selected;
+    -fx-border-color: color-selected-border;
+}
+
+.pay-tile {
+    -fx-pref-height: 36;
+}
+
+.info-box {
+    -fx-border-color: color-soft-border;
+    -fx-border-radius: 6;
+}
+
+/* Checkout pickup and delivery details need more breathing room. */
+.info-box.checkout-pickup-info {
+    -fx-min-height: 110;
+    -fx-pref-height: 110;
+    -fx-padding: 10 10 10 10;
+}
+
+.checkout-pickup-details {
+    -fx-spacing: 6;
+    -fx-alignment: center-left;
+}
+
+.checkout-delivery-details {
+    -fx-spacing: 10;
+    -fx-padding: 5 0 5 0;
+}
+
+.checkout-customer-lookup {
+    -fx-spacing: 6;
+}
+
+.checkout-new-customer {
+    -fx-padding: 8 0 0 0;
+    -fx-spacing: 8;
+}
+
+.checkout-customer-lookup .customer-lookup-button {
+    -fx-min-width: 72;
+    -fx-pref-width: 72;
+    -fx-max-width: 72;
+}
+
+.checkout-customer-lookup .new-customer-button {
+    -fx-min-width: 112;
+    -fx-pref-width: 112;
+    -fx-max-width: 112;
+}
+
+.map-placeholder {
+    -fx-background-color: color-map-placeholder;       /* swap for a map image */
+    -fx-background-radius: 6;
+    -fx-min-height: 70;
+}
+
+.checkout-pickup-map,
+.checkout-delivery-map {
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+.map-placeholder.checkout-delivery-map {
+    -fx-min-height: 100;
+    -fx-pref-height: 100;
+    -fx-max-height: 100;
+}
+
+/* ---- buttons / labels used by the confirmation + account screens ---- */
+.grey-button {
+    -fx-background-color: color-control-muted;
+}
+
+.brown-button {
+    -fx-background-color: color-brown-deep;
+    -fx-text-fill: color-ink;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+    -fx-pref-height: 28;
+    -fx-pref-width: 150;
+    -fx-cursor: hand;
+}
+
+.green-button {
+    -fx-background-color: color-success;
+    -fx-text-fill: color-white;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+    -fx-pref-height: 28;
+    -fx-pref-width: 150;
+    -fx-cursor: hand;
+}
+
+.danger-button {
+    -fx-background-color: color-danger;
+    -fx-text-fill: color-white;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+    -fx-pref-height: 28;
+    -fx-pref-width: 150;
+    -fx-cursor: hand;
+}
+
+.outline-button {
+    -fx-background-color: color-transparent;
+    -fx-border-color: color-ink;
+    -fx-border-radius: 6;
+    -fx-text-fill: color-black;
+    -fx-font-size: 11;
+    -fx-pref-height: 28;
+    -fx-max-width: infinity;
+    -fx-cursor: hand;
+}
+
+.order-id {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: color-black;
+}
+
+.access-form .text-field,
+.access-form .password-field {
+    -fx-background-color: color-white;
+    -fx-background-radius: 4;
+    -fx-font-size: 10;
+}
+
+
+
+/* =====================================================================
+   SCREEN LAYOUTS AND COMPONENT DIMENSIONS
+   ===================================================================== */
+
+/* ---- navbar: 201 x 25 pill, 4 buttons of 49 x 21 ---- */
+.navbar {
+    -fx-background-radius: 13;
+}
+
+.nav-button {
+    -fx-min-width: 49;
+    -fx-pref-width: 49;
+    -fx-max-width: 49;
+    -fx-min-height: 21;
+    -fx-pref-height: 21;
+    -fx-max-height: 21;
+    -fx-background-radius: 10;
+    -fx-font-size: 5;
+}
+
+/* ---- home ---- */
+.home-content-wrap {
+    -fx-alignment: center;
+}
+
+.featured-content {
+    -fx-alignment: top-center;
+    -fx-min-width: 704;
+    -fx-pref-width: 704;
+    -fx-max-width: 704;
+    -fx-min-height: 410;
+    -fx-pref-height: 410;
+    -fx-max-height: 410;
+    -fx-spacing: 20;
+}
+
+.featured-row {
+    -fx-alignment: center;
+    -fx-spacing: 8;
+}
+
+.featured-card {
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-min-height: 280;
+    -fx-pref-height: 280;
+    -fx-max-height: 280;
+}
+
+.featured-card .image-view {
+    -fx-fit-width: 220;
+    -fx-fit-height: 280;
+}
+
+.featured-caption {
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-padding: 36 12 16 12;
+    -fx-font-size: 14;
+}
+
+.order-button {
+    -fx-min-width: 200;
+    -fx-pref-width: 200;
+    -fx-max-width: 200;
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+    -fx-max-height: 30;
+}
+
+.section-title {
+    -fx-font-size: 14;
+}
+
+/* ---- menu: preset / side / drink thumbnails ---- */
+.pizza-scroll { -fx-min-height: 72; -fx-pref-height: 72; -fx-max-height: 72; }
+.side-scroll  { -fx-min-height: 62; -fx-pref-height: 62; -fx-max-height: 62; }
+
+#pizzaRow .thumb-pane,
+#sideRow .thumb-pane,
+#drinkRow .thumb-pane {
+    -fx-min-width: 140; -fx-pref-width: 140; -fx-max-width: 140;
+    -fx-min-height: 104; -fx-pref-height: 104; -fx-max-height: 104;
+    -fx-background-radius: 10;
+}
+#pizzaRow .thumb-pane .photo,
+#sideRow .thumb-pane .photo,
+#drinkRow .thumb-pane .photo { -fx-background-radius: 10; }
+#pizzaRow .thumb-pane .image-view,
+#sideRow .thumb-pane .image-view,
+#drinkRow .thumb-pane .image-view { -fx-fit-width: 140; -fx-fit-height: 104; }
+
+.create-tile {
+    -fx-min-width: 160;
+    -fx-pref-width: 160;
+    -fx-max-width: 160;
+    -fx-min-height: 154;
+    -fx-pref-height: 154;
+    -fx-max-height: 154;
+    -fx-background-radius: 10;
+}
+
+.tile-button {
+    -fx-font-size: 13;
+}
+
+/* ---- item detail ---- */
+.hero-wrap {
+    -fx-min-height: 96;
+    -fx-pref-height: 96;
+    -fx-max-height: 96;
+    -fx-background-radius: 0;
+}
+
+.chip-button,
+.mode-toggle {
+    -fx-min-width: 57;
+    -fx-pref-width: 57;
+    -fx-min-height: 21;
+    -fx-pref-height: 21;
+    -fx-font-size: 6;
+    -fx-background-radius: 3;
+}
+
+.action-button {
+    -fx-min-width: 85;
+    -fx-pref-width: 85;
+    -fx-max-width: 85;
+    -fx-min-height: 24;
+    -fx-pref-height: 24;
+    -fx-font-size: 6;
+    -fx-background-radius: 0;
+}
+
+.detail-name { -fx-font-size: 6; }
+
+/* ---- shared text sizes inside cards ---- */
+.page-title { -fx-font-size: 17; }
+.card-heading { -fx-font-size: 6; }
+.card-copy { -fx-font-size: 4.5; }
+.cream-card .radio-button,
+.cream-card .check-box { -fx-font-size: 5; }
+
+/* ---- compact buttons on app pages (login-style pages are unaffected) ---- */
+.app-page .dark-button,
+.confirm-page .dark-button,
+.app-page .light-button,
+.app-page .green-button,
+.confirm-page .green-button,
+.app-page .danger-button,
+.app-page .outline-button,
+.confirm-page .outline-button {
+    -fx-pref-height: 16;
+    -fx-font-size: 5;
+    -fx-background-radius: 3;
+}
+
+.confirm-page .dark-button,
+.confirm-page .green-button { -fx-pref-width: 66; }
+
+.half-button { -fx-pref-width: 79; }
+.wide-button { -fx-pref-width: 110; -fx-pref-height: 17; }
+.side-button { -fx-pref-width: 110; -fx-pref-height: 17; }
+.app-page .action-button { -fx-pref-width: 85; -fx-pref-height: 24; -fx-font-size: 6; -fx-background-radius: 0; }
+
+/* ---- checkout tiles ---- */
+.tile-radio { -fx-pref-height: 23; -fx-font-size: 5; }
+.pay-tile   { -fx-pref-height: 22; }
+.info-box   { -fx-min-height: 57; -fx-pref-height: 57; }
+.map-placeholder { -fx-min-height: 49; -fx-pref-height: 49; -fx-max-height: 49; }
+
+/* ---- confirmation / cash / access / account ---- */
+.confirm-page .page-title { -fx-font-size: 14; }
+.order-id { -fx-font-size: 13; }
+.confirm-copy { -fx-font-size: 5.5; }
+
+.confirm-page .text-field,
+.confirm-page .password-field {
+    -fx-pref-height: 14;
+    -fx-font-size: 5;
+    -fx-background-radius: 3;
+}
+
+.access-form .page-title { -fx-font-size: 15; }
+
+.root .label,
+.app-page .label,
+.confirm-page .label {
+    -fx-font-size: 11;
+}
+
+.root .button,
+.login .button,
+.app-page .button,
+.confirm-page .button {
+    -fx-font-size: 11;
+    -fx-pref-height: 28;
+    -fx-min-height: 28;
+    -fx-padding: 6 10;
+    -fx-background-radius: 6;
+}
+
+.root .text-field,
+.root .password-field,
+.root .combo-box,
+.login .text-field,
+.login .password-field,
+.app-page .text-field,
+.app-page .password-field,
+.app-page .combo-box,
+.confirm-page .text-field,
+.confirm-page .password-field,
+.confirm-page .combo-box {
+    -fx-font-size: 11;
+    -fx-pref-height: 28;
+    -fx-background-radius: 6;
+}
+
+/* Keep the login brand hierarchy and readable heading levels on other pages. */
+.root .title-small {
+    -fx-font-size: 30;
+}
+
+.root .title-big {
+    -fx-font-size: 48;
+}
+
+.root .form-heading,
+.root .card-heading,
+.menu-card .card-heading {
+    -fx-font-size: 12;
+}
+
+.app-page .page-title,
+.confirm-page .page-title,
+.root .page-title {
+    -fx-font-size: 18;
+}
+
+.app-page .section-title,
+.root .section-title {
+    -fx-font-size: 14;
+}
+
+.root .form-copy,
+.confirm-page .confirm-copy,
+.app-page .card-copy,
+.app-page .empty-copy,
+.app-page .detail-name,
+.confirm-page .order-id {
+    -fx-font-size: 11;
+}
+
+/* Featured product buttons are image cards, so preserve their card dimensions. */
+.root .featured-card {
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-max-width: 220;
+    -fx-pref-height: 280;
+    -fx-min-height: 280;
+    -fx-max-height: 280;
+    -fx-padding: 0;
+}
+
+/* Keep the compact icon-and-label navigation shown in the reference. */
+.navbar .nav-button {
+    -fx-min-width: 52;
+    -fx-pref-width: 52;
+    -fx-max-width: 52;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+    -fx-font-size: 8;
+    -fx-content-display: top;
+    -fx-alignment: center;
+}
+
+#pizzaRow .label,
+#sideRow .label,
+#drinkRow .label,
+.menu-card .label,
+.app-page .radio-button,
+.app-page .check-box,
+.app-page .tile-radio,
+.app-page .chip-button,
+.app-page .mode-toggle,
+.app-page .tile-button,
+.app-page .order-button {
+    -fx-font-size: 11;
+}
+
+.app-page .page-title { -fx-font-size: 18; }
+.app-page .card-heading { -fx-font-size: 12; }
+.app-page .card-copy,
+.app-page .detail-name,
+.app-page .empty-copy { -fx-font-size: 11; }
+
+/* Account actions match the 150px side-by-side buttons on create-account. */
+.app-page .half-button {
+    -fx-min-width: 150;
+    -fx-pref-width: 150;
+    -fx-max-width: 150;
+    -fx-pref-height: 28;
+    -fx-min-height: 28;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+}
+
+.app-page .danger-button {
+    -fx-background-color: color-danger;
+    -fx-text-fill: color-white;
+}
+
+.app-page .danger-button:hover {
+    -fx-background-color: color-danger-hover;
+}
+
+.app-page .tile-radio {
+    -fx-pref-height: 28;
+    -fx-font-size: 11;
+}
+
+/* Readable navbar labels with room around the icons and text. */
+.navbar .nav-button {
+    -fx-min-width: 52;
+    -fx-pref-width: 52;
+    -fx-max-width: 52;
+    -fx-min-height: 44;
+    -fx-pref-height: 44;
+    -fx-max-height: 44;
+    -fx-font-size: 8;
+    -fx-content-display: top;
+    -fx-alignment: center;
+}
+
+/* A single bottom Customize control shows its on/off state. */
+.app-page .customize-toggle {
+    -fx-pref-width: 150;
+    -fx-min-width: 150;
+    -fx-max-width: 150;
+    -fx-pref-height: 28;
+    -fx-min-height: 28;
+    -fx-background-color: color-control-muted;
+    -fx-text-fill: color-ink;
+    -fx-background-radius: 6;
+    -fx-font-size: 11;
+}
+
+.app-page .customize-toggle:selected {
+    -fx-background-color: color-brown-deep;
+    -fx-text-fill: color-white;
+}
+
+.app-page .hero-wrap {
+    -fx-min-height: 210;
+    -fx-pref-height: 210;
+    -fx-max-height: 210;
+    -fx-background-radius: 10;
+}
+
+.app-page .hero-wrap .photo { -fx-background-radius: 10; }
+
+
+/* Keep action labels intact, including the longer back-to-menu label. */
+.app-page .chip-button {
+    -fx-min-width: 150;
+    -fx-pref-width: 150;
+    -fx-max-width: 150;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-font-size: 11;
+    -fx-background-radius: 6;
+}
+
+/* Home featured content is intentionally more prominent than page controls. */
+.app-page .featured-content .section-title {
+    -fx-font-size: 20;
+}
+
+.app-page .featured-content > .order-button {
+    -fx-min-height: 30;
+    -fx-pref-height: 30;
+    -fx-max-height: 30;
+    -fx-font-size: 12;
+}
+
+.app-page .featured-content .featured-caption {
+    -fx-font-size: 12;
+}
+
+/* Keep the menu's cart action compact and centered above the navbar. */
+.app-page .menu-proceed-button {
+    -fx-min-width: 140;
+    -fx-pref-width: 140;
+    -fx-max-width: 140;
+}
+
+.menu-page .menu-section-title {
+    -fx-alignment: center-left;
+    -fx-text-alignment: left;
+}
+
+.menu-page .menu-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 14;
+}
+
+.menu-page .create-tile {
+    -fx-min-width: 140;
+    -fx-pref-width: 140;
+    -fx-max-width: 140;
+    -fx-min-height: 104;
+    -fx-pref-height: 104;
+    -fx-max-height: 104;
+}
+
+.menu-page .menu-item-label-button {
+    -fx-min-width: 160;
+    -fx-pref-width: 160;
+    -fx-max-width: 160;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+    -fx-alignment: center;
+    -fx-padding: 2 4 2 4;
+    -fx-background-color: color-transparent;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: color-white;
+}
