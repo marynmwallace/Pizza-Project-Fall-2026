@@ -29,7 +29,11 @@ public class MenuData {
                     10.00, "veggie", Category.PIZZA, false,
                     List.of("Bell Pepper", "Onion", "Mushroom", "Olives")),
             new MenuItem("Garlic Knots", "Six per order.", 5.99, "knots", Category.SIDE),
-            new MenuItem("Cola", "20 oz bottle.", 2.49, "cola", Category.DRINK)
+            new MenuItem("Cola", "20 oz bottle.", 2.49, "cola", Category.DRINK),
+            new MenuItem("Sprite", "20 oz bottle.", 2.49, "sprite", Category.DRINK),
+            new MenuItem("Ginger ale", "20 oz bottle.", 2.49, "gingerale", Category.DRINK),
+            new MenuItem("Fanta", "20 oz bottle.", 2.49, "fanta", Category.DRINK),
+            new MenuItem("Pepsi", "20 oz bottle.", 2.49, "pepsi", Category.DRINK)
     );
 
     public static MenuItem buildYourOwn() {

@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
 import org.example.App;
 import org.example.model.MenuData;
 import org.example.model.Cart;
@@ -18,22 +19,24 @@ import org.example.model.Session;
 
 public class MenuController {
     private static MenuController activeController;
-    @FXML private HBox pizzaRow;
-    @FXML private HBox sideRow;
-    @FXML private HBox drinkRow;
+    @FXML private GridPane pizzaGrid;
+    @FXML private GridPane sideGrid;
+    @FXML private GridPane drinkGrid;
     @FXML private HBox customPizzaCounterBox;
     @FXML private Label customPizzaCountLabel;
     @FXML private Button proceedToCartButton, decrementCustomPizzaButton, clearCustomPizzaButton;
-    @FXML private Button createCustomPizzaButton, incrementCustomPizzaButton;
+    @FXML private Button createCustomPizzaButton, createCustomPizzaLabelButton,
+            incrementCustomPizzaButton;
 
     @FXML
     public void initialize() throws IOException {
         activeController = this;
-        fillRow(pizzaRow, Category.PIZZA);
-        fillRow(sideRow, Category.SIDE);
-        fillRow(drinkRow, Category.DRINK);
+        fillGrid(pizzaGrid, Category.PIZZA);
+        fillGrid(sideGrid, Category.SIDE);
+        fillGrid(drinkGrid, Category.DRINK);
         proceedToCartButton.setOnAction(event -> navigateToCart());
         createCustomPizzaButton.setOnAction(event -> openCustomPizza());
+        createCustomPizzaLabelButton.setOnAction(event -> openCustomPizza());
         incrementCustomPizzaButton.setOnAction(event -> openCustomPizza());
         decrementCustomPizzaButton.setOnAction(event -> decrementCustomPizza());
         clearCustomPizzaButton.setOnAction(event -> clearCustomPizza());
@@ -62,13 +65,15 @@ public class MenuController {
         }
     }
 
-    private void fillRow(HBox row, Category category) throws IOException {
+    private void fillGrid(GridPane grid, Category category) throws IOException {
+        int itemIndex = 0;
         for (MenuItem item : MenuData.ITEMS) {
             if (item.category() != category) continue;
             FXMLLoader loader = new FXMLLoader(App.class.getResource("menu/menuItem.fxml"));
             Parent card = loader.load();
             ((MenuItemController) loader.getController()).setData(item);
-            row.getChildren().add(card);
+            grid.add(card, itemIndex % 3, itemIndex / 3);
+            itemIndex++;
         }
     }
 

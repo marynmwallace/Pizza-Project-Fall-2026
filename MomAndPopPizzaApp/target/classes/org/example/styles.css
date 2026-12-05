@@ -49,6 +49,10 @@
 .photo.veggie { -fx-background-image: url("https://cookieandkate.com/images/2020/10/best-veggie-pizza-recipe-1.jpg"); }
 .photo.knots { -fx-background-image: url("https://www.oliveandmango.com/images/uploads/2023_10_17_easy_homemade_garlic_knots_5.jpg"); }
 .photo.cola { -fx-background-image: url("https://mobileimages.lowes.com/productimages/8f18068e-ac9b-4e7b-bcd9-9e463fff6eb7/69707313.jpeg"); }
+.photo.sprite { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6rTHhg5bTkGNl19MXJ1mrEbEGmIslOJTFX7Wwu6PWJw&s=10"); }
+.photo.gingerale { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAiRtAbet7GYzGaabYqeqsE7-7p7cj51nLb_uhSILq0A&s=10"); }
+.photo.fanta { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz2STlGBeJffcprU2XFw5r7QqHHDBxzfoWXzC6cgfSxw&s=10"); }
+.photo.pepsi { -fx-background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTBcdbnAI4zS2206AyL_8BnG-48cfSPjDbMnrdQG0dhQ&s=10"); }
 .create-tile { -fx-background-image: url("https://images.unsplash.com/photo-1670819917475-d42114832433?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMJA3fDA%3D"); }
 .checkout-pickup-map { -fx-background-image: url("img/storelocation.png"); }
 .checkout-delivery-map { -fx-background-image: url("img/deliverylocation.png"); }
@@ -1110,4 +1114,38 @@
     -fx-min-width: 140;
     -fx-pref-width: 140;
     -fx-max-width: 140;
+}
+
+.menu-page .menu-section-title {
+    -fx-alignment: center-left;
+    -fx-text-alignment: left;
+}
+
+.menu-page .menu-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 14;
+}
+
+.menu-page .create-tile {
+    -fx-min-width: 140;
+    -fx-pref-width: 140;
+    -fx-max-width: 140;
+    -fx-min-height: 104;
+    -fx-pref-height: 104;
+    -fx-max-height: 104;
+}
+
+.menu-page .menu-item-label-button {
+    -fx-min-width: 160;
+    -fx-pref-width: 160;
+    -fx-max-width: 160;
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-max-height: 28;
+    -fx-alignment: center;
+    -fx-padding: 2 4 2 4;
+    -fx-background-color: color-transparent;
+    -fx-font-size: 12;
+    -fx-font-weight: bold;
+    -fx-text-fill: color-white;
 }
